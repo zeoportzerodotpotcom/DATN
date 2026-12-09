@@ -1,59 +1,59 @@
-# FarmSync - Hệ thống giám sát môi trường và điều khiển vườn
+# FarmSync - Environmental Monitor and Garden Controller
 
-FarmSync là firmware ESP32-C3 dành cho hệ thống giám sát môi trường, tưới cây và điều khiển ánh sáng. Firmware đọc dữ liệu cảm biến, hiển thị trên OLED, lưu cấu hình vào bộ nhớ ESP32, điều khiển relay theo cảm biến hoặc lịch và đồng bộ dữ liệu với Blynk.
+FarmSync is ESP32-C3 firmware for environmental monitoring, irrigation, and lighting control. It reads sensors, displays status on an OLED, stores configuration in ESP32 NVS, controls relays automatically or manually, and synchronizes data with Blynk.
 
-Tài liệu tiếng Anh: [README.en.md](README.en.md)
+Vietnamese documentation: [README.vi.md](README.vi.md)
 
-## Tính năng
+## Features
 
-- Đo nhiệt độ, độ ẩm không khí bằng AHT20.
-- Đo ánh sáng bằng BH1750.
-- Đo áp suất và độ cao bằng BMP280.
-- Đo mức mưa qua cảm biến mưa analog và digital.
-- Đo độ ẩm đất qua ADC và quy đổi theo hai điểm hiệu chuẩn.
-- Hiển thị 6 trang thông tin trên OLED SSD1306 128×64.
-- Điều khiển đèn và máy bơm bằng hai relay.
-- Ba chế độ vận hành:
-  - **Auto theo cảm biến**: đèn theo lux, máy bơm theo độ ẩm đất.
-  - **Auto theo lịch**: bật/tắt đèn và máy bơm theo giờ đã cài.
-  - **Thủ công**: điều khiển trực tiếp từ OLED hoặc Blynk.
-- Cài đặt thời gian, ngưỡng và chế độ trực tiếp trên OLED.
-- Lưu chế độ tự động gần nhất, lịch và ngưỡng vào NVS/Preferences.
-- Khởi động an toàn ở chế độ thủ công với cả hai relay tắt.
-- Tự động lọc nhiễu ADC bằng median và EMA.
-- Tự động chống rung relay với xác nhận nhiều mẫu và thời gian duy trì tối thiểu.
-- Kết nối tối đa 3 mạng Wi-Fi, tự chuyển mạng và mở portal cấu hình khi mất kết nối.
-- Đồng bộ thời gian qua DS3231 và NTP; múi giờ mặc định là UTC+7.
-- Điều khiển và giám sát từ xa bằng Blynk.
-- Hỗ trợ Blynk.Air OTA và hiển thị tiến trình cập nhật trên OLED.
-- Chẩn đoán qua Serial ở tốc độ 115200 baud.
-- Task watchdog, kiểm tra mức GPIO relay và tự khởi động lại sau 12 giờ hoạt động.
+- Temperature and humidity monitoring with AHT20.
+- Ambient light measurement with BH1750.
+- Pressure and altitude measurement with BMP280.
+- Rain detection through analog and digital rain sensor outputs.
+- Soil moisture measurement through an ADC with two-point calibration.
+- Six OLED information pages on a 128×64 SSD1306 display.
+- Pump and light relay control.
+- Three operating modes:
+  - **Sensor automation**: light by lux and pump by soil moisture.
+  - **Schedule automation**: light and pump according to configured times.
+  - **Manual**: direct control from the OLED or Blynk.
+- On-device configuration for schedules, thresholds, and operating mode.
+- Persistent schedules, thresholds, and the last automatic mode in NVS/Preferences.
+- Safe startup in manual mode with both outputs off.
+- ADC noise filtering using median sampling and EMA filtering.
+- Relay debounce with repeated confirmations and minimum dwell time.
+- Support for up to three Wi-Fi networks, automatic failover, and a provisioning portal.
+- DS3231 and NTP time synchronization with UTC+7 as the default local zone.
+- Remote monitoring and control through Blynk.
+- Blynk.Air OTA with OLED progress.
+- Serial diagnostics at 115200 baud.
+- Task watchdog, relay GPIO readback checks, and a 12-hour automatic restart.
 
-## Phần cứng
+## Hardware
 
-### Bo mạch chủ
+### Controller
 
-- ESP32-C3 SuperMini hoặc bo ESP32-C3 tương thích.
-- Arduino-ESP32 Core 2.x hoặc 3.x.
-- USB CDC được dùng cho Serial khi chân GPIO20 làm nút NEXT.
+- ESP32-C3 SuperMini or compatible ESP32-C3 board.
+- Arduino-ESP32 Core 2.x or 3.x.
+- USB CDC is used for Serial because GPIO20 is assigned to the NEXT button.
 
-### Linh kiện
+### Components
 
-| Linh kiện | Chức năng |
+| Component | Purpose |
 |---|---|
-| SSD1306 128×64 | Màn hình OLED, địa chỉ I2C `0x3C` |
-| AHT20 | Nhiệt độ và độ ẩm không khí |
-| BH1750 | Cường độ ánh sáng |
-| BMP280 | Áp suất và độ cao |
-| DS3231 | RTC giữ giờ khi mất mạng/nguồn |
-| Cảm biến mưa | Đầu ra analog và digital |
-| Cảm biến độ ẩm đất | Đầu ra analog |
-| 2 module relay | Điều khiển đèn và máy bơm |
-| 3 nút nhấn | SELECT, PREV, NEXT |
+| SSD1306 128×64 | OLED display, I2C address `0x3C` |
+| AHT20 | Air temperature and humidity |
+| BH1750 | Ambient light |
+| BMP280 | Pressure and altitude |
+| DS3231 | RTC clock retention |
+| Rain sensor | Analog and digital rain outputs |
+| Soil moisture sensor | Analog output |
+| 2 relay modules | Light and pump control |
+| 3 push buttons | SELECT, PREV, NEXT |
 
-### Sơ đồ chân
+### Pin map
 
-| Chức năng | GPIO |
+| Function | GPIO |
 |---|---:|
 | I2C SDA | 1 |
 | I2C SCL | 0 |
@@ -66,19 +66,19 @@ Tài liệu tiếng Anh: [README.en.md](README.en.md)
 | PREV | 7 |
 | NEXT | 20 |
 
-Tất cả nút nhấn dùng `INPUT_PULLUP`; nhấn nút là mức LOW.
+Buttons use `INPUT_PULLUP`; pressing a button produces LOW.
 
-Relay mặc định là **active-low**. Khi dùng relay active-high, đổi:
+Relays are **active-low** by default. For active-high relay boards, change:
 
 ```cpp
 static constexpr bool RELAY_ACTIVE_LOW = false;
 ```
 
-> Cảnh báo: relay và máy bơm có thể sử dụng điện áp dòng cao. Dùng nguồn phù hợp, nối chung mass và không cấp nguồn trực tiếp cho relay hoặc bơm từ chân GPIO.
+> Warning: relays and pumps can use high-voltage or high-current circuits. Use an appropriate supply, share ground safely, and never power a relay or pump directly from a GPIO pin.
 
-## Thư viện cần cài
+## Required libraries
 
-Cài các thư viện sau trong Arduino IDE:
+Install the following libraries in Arduino IDE:
 
 - `Blynk` — BlynkSimpleEsp32_SSL
 - `WiFiManager`
@@ -89,54 +89,54 @@ Cài các thư viện sau trong Arduino IDE:
 - `BH1750`
 - `RTClib`
 
-Firmware dùng các thư viện ESP32 tích hợp như `WiFi`, `Preferences`, `HTTPClient`, `Update` và `ESP Task WDT`.
+The firmware also uses ESP32 built-in libraries including `WiFi`, `Preferences`, `HTTPClient`, `Update`, and `ESP Task WDT`.
 
-## Cài đặt và nạp firmware
+## Installation
 
-1. Cài Arduino IDE và thêm ESP32 Board Manager URL/pack của Espressif.
-2. Cài `ESP32 by Espressif Systems`.
-3. Cài toàn bộ thư viện ở mục trên.
-4. Mở `DATN.ino`.
-5. Chọn board ESP32-C3 phù hợp, ví dụ **ESP32C3 Dev Module**.
-6. Bật USB CDC On Boot nếu board yêu cầu để Serial hoạt động qua USB.
-7. Chọn đúng cổng COM/USB.
-8. Nạp firmware.
-9. Mở Serial Monitor ở 115200 baud.
+1. Install Arduino IDE and add the Espressif ESP32 board package.
+2. Install `ESP32 by Espressif Systems`.
+3. Install all libraries listed above.
+4. Open `DATN.ino`.
+5. Select a compatible ESP32-C3 board, for example **ESP32C3 Dev Module**.
+6. Enable USB CDC On Boot if required for USB Serial.
+7. Select the correct COM/USB port.
+8. Upload the firmware.
+9. Open Serial Monitor at 115200 baud.
 
-## Cấu hình Wi-Fi
+## Wi-Fi configuration
 
-### Cách 1: Cấu hình qua portal
+### Option 1: Provisioning portal
 
-1. Khi không có mạng phù hợp, ESP32 mở AP:
+1. When no configured network is available, the ESP32 starts an AP:
    - SSID: `SmartMonitor-Setup`
-   - Mật khẩu: không có
-2. Kết nối điện thoại/máy tính vào AP này.
-3. Mở trình duyệt tại `192.168.4.1`.
-4. Chọn mạng Wi-Fi và nhập mật khẩu.
-5. Sau khi kết nối thành công, thông tin được lưu vào NVS.
+   - Password: none
+2. Connect a phone or computer to this AP.
+3. Open `192.168.4.1` in a browser.
+4. Select the Wi-Fi network and enter its password.
+5. After a successful connection, credentials are saved in NVS.
 
-Portal tiếp tục hoạt động khi thiết bị không thể kết nối Wi-Fi sau 30 giây.
+The portal remains available if the device cannot connect to Wi-Fi for 30 seconds.
 
-### Cách 2: Nhập sẵn tối đa 3 mạng
+### Option 2: Compile up to three networks
 
-Sửa các hằng ở đầu `DATN.ino`:
+Edit the constants at the top of `DATN.ino`:
 
 ```cpp
-#define FARMSYNC_WIFI_SSID_1 "TenWiFi1"
-#define FARMSYNC_WIFI_PASSWORD_1 "MatKhau1"
-#define FARMSYNC_WIFI_SSID_2 "TenWiFi2"
-#define FARMSYNC_WIFI_PASSWORD_2 "MatKhau2"
-#define FARMSYNC_WIFI_SSID_3 "TenWiFi3"
-#define FARMSYNC_WIFI_PASSWORD_3 "MatKhau3"
+#define FARMSYNC_WIFI_SSID_1 "WiFi1"
+#define FARMSYNC_WIFI_PASSWORD_1 "Password1"
+#define FARMSYNC_WIFI_SSID_2 "WiFi2"
+#define FARMSYNC_WIFI_PASSWORD_2 "Password2"
+#define FARMSYNC_WIFI_SSID_3 "WiFi3"
+#define FARMSYNC_WIFI_PASSWORD_3 "Password3"
 ```
 
-Để trống các mạng không dùng. Firmware thử các mạng theo thứ tự và tự chuyển sang mạng kế tiếp nếu kết nối thất bại.
+Leave unused entries empty. The firmware tries networks in order and rotates to the next network when an attempt fails.
 
-## Cấu hình Blynk
+## Blynk configuration
 
-1. Tạo device/template trên Blynk IoT.
-2. Sao chép Auth Token.
-3. Điền token tại đầu `DATN.ino`:
+1. Create a device/template in Blynk IoT.
+2. Copy its Auth Token.
+3. Add the values at the top of `DATN.ino`:
 
 ```cpp
 #define BLYNK_TEMPLATE_ID "TMPL..."
@@ -144,236 +144,236 @@ Sửa các hằng ở đầu `DATN.ino`:
 #define BLYNK_AUTH_TOKEN "..."
 ```
 
-`BLYNK_TEMPLATE_ID` và `BLYNK_TEMPLATE_NAME` là thông tin template; kết nối runtime sử dụng `BLYNK_AUTH_TOKEN`. Nếu để token trống, firmware vẫn hoạt động offline và không cố gắng kết nối Blynk.
+`BLYNK_TEMPLATE_ID` and `BLYNK_TEMPLATE_NAME` identify the template; runtime connection uses `BLYNK_AUTH_TOKEN`. If the token is empty, the firmware remains functional offline and does not attempt a Blynk connection.
 
-### Bảng Virtual Pin
+### Virtual Pin map
 
-| Pin | Loại | Chức năng |
+| Pin | Type | Function |
 |---|---|---|
-| V0 | Output | Nhiệt độ, °C |
-| V1 | Output | Độ ẩm không khí, % |
-| V2 | Input/Output | Chế độ gửi nhanh/chậm |
-| V3 | Output | Độ cao, m |
-| V4 | Output | Áp suất, hPa |
-| V5 | Output | Giá trị ADC mưa |
-| V6 | Output | Trạng thái mưa |
-| V7 | Output | Cường độ sáng, lux |
-| V8 | Output | Nhiệt độ chip ESP32, °C |
-| V9 | Input/Output | Bật/tắt OLED |
-| V10 | Input | Chuyển trang OLED |
-| V11 | Input/Output | Bật chế độ tự động |
-| V12 | Input/Output | Bật chế độ thủ công |
-| V13 | Input/Output | Điều khiển đèn thủ công |
-| V14 | Output | Độ ẩm đất, % |
-| V15 | Output | Giá trị ADC đất |
-| V16 | Output | Trạng thái máy bơm |
-| V17 | Output | Trạng thái đèn |
-| V18 | Output | Chế độ hiện tại: `0` auto cảm biến, `1` auto lịch, `2` thủ công |
-| V19 | Input | Nút NEXT |
-| V20 | Input/Output | Điều khiển máy bơm thủ công |
-| V21 | Input | Nút SELECT |
-| V22 | Input | Nút PREVIOUS |
-| V23 | Output | Giờ địa phương `HH:MM` |
-| V100 | Input | Xác nhận reset và deep sleep 300 giây |
-| Internal OTA | Input | URL firmware từ Blynk.Air |
+| V0 | Output | Temperature, °C |
+| V1 | Output | Air humidity, % |
+| V2 | Input/Output | Fast/slow update mode |
+| V3 | Output | Altitude, m |
+| V4 | Output | Pressure, hPa |
+| V5 | Output | Rain ADC value |
+| V6 | Output | Rain status |
+| V7 | Output | Light level, lux |
+| V8 | Output | ESP32 chip temperature, °C |
+| V9 | Input/Output | OLED enable |
+| V10 | Input | Advance OLED page |
+| V11 | Input/Output | Enable automatic mode |
+| V12 | Input/Output | Enable manual mode |
+| V13 | Input/Output | Manual light control |
+| V14 | Output | Soil moisture, % |
+| V15 | Output | Soil ADC value |
+| V16 | Output | Pump state |
+| V17 | Output | Light state |
+| V18 | Output | Current mode: `0` sensor auto, `1` schedule auto, `2` manual |
+| V19 | Input | NEXT button |
+| V20 | Input/Output | Manual pump control |
+| V21 | Input | SELECT button |
+| V22 | Input | PREVIOUS button |
+| V23 | Output | Local time `HH:MM` |
+| V100 | Input | Confirm reset and 300-second deep sleep |
+| Internal OTA | Input | Firmware URL from Blynk.Air |
 
-Khi điều khiển đèn hoặc máy bơm từ Blynk, thiết bị tự chuyển sang chế độ thủ công. Các nút V19, V21 và V22 là lệnh một lần; firmware tự đưa chúng về `0` sau khi xử lý.
+Operating the light or pump through Blynk automatically switches the controller to manual mode. V19, V21, and V22 are momentary commands; firmware resets them to `0` after processing.
 
-## Hiệu chuẩn cảm biến
+## Sensor calibration
 
-### Độ ẩm đất
+### Soil moisture
 
-Firmware quy đổi ADC theo:
+Firmware converts ADC readings with:
 
 ```cpp
 static constexpr uint16_t SOIL_ADC_DRY = 3000;
 static constexpr uint16_t SOIL_ADC_WET = 1500;
 ```
 
-Đo ADC khi probe khô hoàn toàn và khi probe ở trong nước hoặc môi trường ướt theo hướng dẫn nhà sản xuất, sau đó thay hai giá trị trên. Giá trị ADC ngoài khoảng 50–4045 được xem là lỗi và không điều khiển máy bơm.
+Measure the ADC with the probe completely dry and in water or a wet medium according to the probe manufacturer's instructions, then replace these values. ADC values outside 50–4045 are considered invalid and cannot operate the pump.
 
-### Ngưỡng mặc định
+### Default thresholds
 
-| Tham số | Mặc định |
+| Parameter | Default |
 |---|---:|
-| Đèn bật khi lux <= | 100 lx |
-| Đèn tắt khi lux >= | 150 lx |
-| Máy bơm bật khi đất <= | 30% |
-| Máy bơm tắt khi đất >= | 45% |
+| Light ON when lux <= | 100 lx |
+| Light OFF when lux >= | 150 lx |
+| Pump ON when soil <= | 30% |
+| Pump OFF when soil >= | 45% |
 
-Ngưỡng đèn phải cách nhau ít nhất 10 lx; ngưỡng đất phải tăng dần.
+Light thresholds must differ by at least 10 lx; soil thresholds must increase in order.
 
-## Sử dụng OLED và nút vật lý
+## OLED and physical buttons
 
-### Điều hướng
+### Navigation
 
-- **PREV**: quay lại trang hoặc mục trước.
-- **NEXT**: sang trang hoặc mục tiếp theo.
-- **SELECT**: vào menu hoặc xác nhận lựa chọn.
-- **Giữ SELECT 1.2 giây**: hiện địa chỉ IP trong 15 giây.
-- Sau 10 giây không thao tác, màn hình quay lại dashboard.
-- Nhấn bất kỳ nút nào sẽ bật lại OLED nếu OLED đang tắt.
+- **PREV**: previous page or menu item.
+- **NEXT**: next page or menu item.
+- **SELECT**: enter a menu or confirm a selection.
+- **Hold SELECT for 1.2 seconds**: show the device IP for 15 seconds.
+- After 10 seconds without interaction, the display returns to the dashboard.
+- Pressing any button wakes the OLED if it is off.
 
-### Các trang OLED
+### OLED pages
 
-1. Dashboard: giờ, ngày, chế độ và trạng thái relay.
-2. Không khí: nhiệt độ và độ ẩm.
-3. Môi trường: lux, áp suất và độ cao.
-4. Mưa/đất: trạng thái mưa, ADC mưa, độ ẩm đất và ADC đất.
-5. Network: Wi-Fi, SSID, IP, RSSI và Blynk.
-6. Hệ thống: firmware, nhiệt độ chip, RTC và uptime.
+1. Dashboard: clock, date, mode, and relay states.
+2. Air: temperature and humidity.
+3. Environment: lux, pressure, and altitude.
+4. Rain/soil: rain status, rain ADC, soil moisture, and soil ADC.
+5. Network: Wi-Fi, SSID, IP, RSSI, and Blynk.
+6. System: firmware, chip temperature, RTC, and uptime.
 
-### Menu cài đặt
+### Settings menu
 
-Nhấn **SELECT** ở màn hình chính để mở menu:
+Press **SELECT** on the main screen to open the menu:
 
-1. Chọn chế độ.
-2. Giờ bật đèn.
-3. Giờ tắt đèn.
-4. Giờ bật bơm.
-5. Giờ tắt bơm.
-6. Điều khiển tay cục bộ.
-7. Xem cảm biến.
-8. Ngưỡng lux bật đèn.
-9. Ngưỡng lux tắt đèn.
-10. Ngưỡng độ ẩm đất bật bơm.
-11. Ngưỡng độ ẩm đất tắt bơm.
-12. Thoát menu.
+1. Select mode.
+2. Light ON time.
+3. Light OFF time.
+4. Pump ON time.
+5. Pump OFF time.
+6. Local manual control.
+7. View sensors.
+8. Light ON lux threshold.
+9. Light OFF lux threshold.
+10. Pump ON soil threshold.
+11. Pump OFF soil threshold.
+12. Exit menu.
 
-Để đặt lịch, chọn mục, chỉnh giờ bằng PREV/NEXT, nhấn SELECT để sang phút, rồi nhấn SELECT lần nữa để lưu.
+To set a schedule, choose an item, adjust hours with PREV/NEXT, press SELECT for minutes, then press SELECT again to save.
 
-### Điều khiển tay cục bộ
+### Local manual control
 
-Chọn **DIEU KHIEN TAY** trong menu:
+Select **DIEU KHIEN TAY** in the menu:
 
-- PREV/NEXT chọn Đèn, Máy bơm hoặc Thoát.
-- SELECT đổi trạng thái mục đã chọn.
-- Thao tác này chỉ dùng OLED và tự chuyển hệ thống sang chế độ thủ công.
+- PREV/NEXT selects Light, Pump, or Exit.
+- SELECT toggles the selected item.
+- This action uses the OLED only and automatically switches the system to manual mode.
 
-### Chọn chế độ lúc khởi động
+### Mode selection at startup
 
-Giữ đồng thời **PREV + NEXT** khoảng 0.7–1.2 giây khi cấp nguồn. Màn hình chọn chế độ sẽ xuất hiện. Chọn bằng PREV/NEXT và lưu bằng SELECT.
+Hold **PREV + NEXT** for approximately 0.7–1.2 seconds during power-up. The mode selection screen appears. Choose with PREV/NEXT and save with SELECT.
 
-## Chế độ vận hành
+## Operating modes
 
-### Auto theo cảm biến
+### Sensor automation
 
-- Đèn bật khi lux nhỏ hơn hoặc bằng ngưỡng bật.
-- Đèn tắt khi lux lớn hơn hoặc bằng ngưỡng tắt.
-- Bơm bật khi độ ẩm đất nhỏ hơn hoặc bằng ngưỡng bật.
-- Bơm tắt khi độ ẩm đất lớn hơn hoặc bằng ngưỡng tắt.
-- Mỗi yêu cầu phải ổn định đủ 8 mẫu trong ít nhất 7 giây.
-- Thời gian tối thiểu giữa hai lần đổi trạng thái là 15 giây.
-- Trong 5 phút đầu sau khởi động, mọi relay tự động đều tắt để cảm biến ổn định.
+- Light turns ON when lux is lower than or equal to the ON threshold.
+- Light turns OFF when lux is greater than or equal to the OFF threshold.
+- Pump turns ON when soil moisture is lower than or equal to the ON threshold.
+- Pump turns OFF when soil moisture is greater than or equal to the OFF threshold.
+- Every request must remain stable for 8 samples and at least 7 seconds.
+- Minimum time between relay state changes is 15 seconds.
+- During the first 5 minutes after startup, all automatic outputs remain OFF while sensors stabilize.
 
-### Auto theo lịch
+### Schedule automation
 
-- Lịch dùng giờ địa phương UTC+7.
-- Nếu giờ bật và giờ tắt giống nhau, lịch đó bị vô hiệu.
-- Nếu thời gian bật lớn hơn thời gian tắt, lịch được hiểu là qua nửa đêm.
-- Khi không có giờ hợp lệ từ RTC/NTP, relay tự động sẽ tắt an toàn.
+- Schedules use local UTC+7 time.
+- When ON and OFF times are identical, that schedule is disabled.
+- If ON time is later than OFF time, the schedule spans midnight.
+- If valid RTC/NTP time is unavailable, automatic relays turn OFF safely.
 
-### Thủ công
+### Manual mode
 
-- Relay chỉ đổi trạng thái theo lệnh OLED hoặc Blynk.
-- Mỗi lần đổi chế độ giữa thủ công và tự động sẽ tắt cả hai relay trước khi áp dụng chế độ mới.
-- Sau khi reboot, thiết bị luôn khởi động ở chế độ thủ công với relay tắt.
+- Relays change only through OLED or Blynk commands.
+- Switching between manual and automatic mode turns both relays OFF before applying the new mode.
+- Every reboot starts in manual mode with both relays OFF.
 
-## Thời gian và đồng bộ RTC
+## Time and RTC synchronization
 
-- DS3231 được dùng để khởi tạo giờ trước khi NTP sẵn sàng.
-- Firmware lưu giờ DS3231 theo UTC+7 và chuyển sang UTC cho hệ thống ESP32.
-- Sau khi NTP đồng bộ, RTC được cập nhật.
-- RTC được kiểm tra lại mỗi 6 giờ khi đã đồng bộ.
-- Nếu RTC mất nguồn hoặc sai, firmware chờ NTP trước khi dùng TLS/Blynk.
+- DS3231 initializes the clock before NTP is available.
+- The firmware stores DS3231 time as UTC+7 and converts it to UTC for the ESP32 system clock.
+- NTP updates the RTC after synchronization.
+- A synchronized RTC is checked every 6 hours.
+- If the RTC lost power or is invalid, firmware waits for NTP before using TLS/Blynk.
 
 ## Blynk.Air OTA
 
-1. Nạp firmware mới lên Blynk.Air và lấy URL firmware.
-2. Gửi URL qua Internal OTA pin của Blynk.
-3. Thiết bị tải, kiểm tra MD5 nếu server cung cấp, ghi flash và tự khởi động.
-4. OLED hiển thị tiến trình.
+1. Upload the new firmware to Blynk.Air and obtain its URL.
+2. Send the URL through Blynk's Internal OTA pin.
+3. The device downloads, validates MD5 when provided, flashes, and reboots.
+4. OLED displays update progress.
 
-Nếu tải hoặc ghi lỗi, firmware giữ nguyên phiên bản hiện tại và tiếp tục vận hành. OTA chỉ thực hiện khi Wi-Fi đã kết nối.
+If download or flash fails, the current firmware remains active and normal operation continues. OTA runs only when Wi-Fi is connected.
 
-## Deep sleep thủ công
+## Manual deep sleep
 
-Gửi `1` tới V100 để yêu cầu reset và deep sleep 300 giây. Firmware lưu yêu cầu vào NVS, khởi động lại và hiển thị đếm ngược trong lúc chờ. Khi thức dậy, thiết bị tiếp tục quy trình khởi động bình thường.
+Send `1` to V100 to request reset and 300-second deep sleep. Firmware saves the request in NVS, restarts, and displays a waiting message. On wake-up, the normal startup sequence resumes.
 
-## Chẩn đoán
+## Diagnostics
 
-Mở Serial Monitor ở 115200 baud để xem:
+Open Serial Monitor at 115200 baud to inspect:
 
-- Trạng thái từng cảm biến.
-- RSSI, IP, Wi-Fi và Blynk.
-- Thời gian, RTC và NTP.
-- Trạng thái relay và mức GPIO thực tế.
-- Heap còn trống và heap tối thiểu.
-- Cảnh báo sensor hoặc relay mismatch.
-- Log thay đổi chế độ và lệnh điều khiển.
+- Every sensor status.
+- RSSI, IP, Wi-Fi, and Blynk status.
+- Time, RTC, and NTP state.
+- Relay state and actual GPIO level.
+- Free heap and minimum free heap.
+- Sensor warnings and relay mismatches.
+- Mode changes and control commands.
 
-Firmware gửi một snapshot đầy đủ mỗi giây.
+The firmware emits a full snapshot every second.
 
-## Xử lý sự cố
+## Troubleshooting
 
-### Không kết nối Wi-Fi
+### Wi-Fi does not connect
 
-- Kiểm tra SSID/mật khẩu.
-- Chờ 30 giây để portal `SmartMonitor-Setup` xuất hiện.
-- Kết nối portal và cấu hình lại.
-- Kiểm tra Serial để xem trạng thái từng lần thử.
+- Check the SSID and password.
+- Wait 30 seconds for the `SmartMonitor-Setup` portal.
+- Connect to the portal and configure it again.
+- Check Serial output for each connection attempt.
 
-### OLED không hiển thị
+### OLED is blank
 
-- Kiểm tra nguồn 3.3 V và nối SDA/SCL.
-- Xác nhận OLED dùng địa chỉ `0x3C`.
-- Kiểm tra dây GPIO1/GPIO0.
-- Nhấn nút để đánh thức màn hình.
+- Check 3.3 V power and SDA/SCL wiring.
+- Confirm the OLED uses address `0x3C`.
+- Check GPIO1/GPIO0.
+- Press a button to wake the display.
 
-### Không đọc được cảm biến
+### Sensors are missing
 
-- Kiểm tra địa chỉ I2C bằng log quét I2C lúc khởi động.
+- Check I2C addresses in the startup scan log.
 - AHT20: `0x38`.
 - BH1750: `0x23`.
-- BMP280: `0x76` hoặc `0x77`.
+- BMP280: `0x76` or `0x77`.
 - DS3231: `0x68`.
-- Kiểm tra nguồn chung và điện trở pull-up I2C.
+- Check common ground and I2C pull-up resistors.
 
-### Relay không hoạt động
+### Relay does not operate
 
-- Xác nhận relay là active-low hoặc đổi `RELAY_ACTIVE_LOW`.
-- Kiểm tra GPIO5 và GPIO6.
-- Kiểm tra nguồn relay và mức trigger của module.
-- Theo dõi log `[GPIO-FAULT]`.
-- Chú ý chế độ thủ công được ép khi khởi động và relay tắt trong 5 phút đầu ở chế độ tự động.
+- Confirm whether the relay is active-low or change `RELAY_ACTIVE_LOW`.
+- Check GPIO5 and GPIO6.
+- Check relay power and trigger level.
+- Watch for `[GPIO-FAULT]` logs.
+- Remember that startup forces manual mode and automatic mode keeps outputs OFF for the first 5 minutes.
 
-### Blynk không kết nối
+### Blynk does not connect
 
-- Kiểm tra Auth Token.
-- Kiểm tra thời gian; TLS cần RTC hợp lệ hoặc NTP.
-- Kiểm tra mạng có truy cập `blynk.cloud:443`.
-- Xem log `Blynk reconnect failed` trong Serial Monitor.
+- Check the Auth Token.
+- Check time: TLS requires a valid RTC or NTP.
+- Confirm access to `blynk.cloud:443`.
+- Check `Blynk reconnect failed` in Serial Monitor.
 
-### Độ ẩm đất sai
+### Soil moisture reading is incorrect
 
-- Hiệu chuẩn lại `SOIL_ADC_DRY` và `SOIL_ADC_WET`.
-- Kiểm tra probe, nguồn và ADC GPIO2.
-- Không đưa tín hiệu cảm biến vượt quá 3.3 V.
+- Recalibrate `SOIL_ADC_DRY` and `SOIL_ADC_WET`.
+- Check the probe, supply, and ADC GPIO2.
+- Never exceed 3.3 V on the sensor signal.
 
-## An toàn và lưu ý
+## Safety notes
 
-- Không dùng trực tiếp chân GPIO để cấp nguồn cho relay, bơm hoặc tải lớn.
-- Tách nguồn tải và nguồn logic khi cần thiết.
-- Kiểm tra cực và khối lượng dòng trước khi đấu nối.
-- Luôn thử nghiệm relay ở chế độ thủ công trước khi bật tự động.
-- Không chia sẻ Auth Token hoặc mật khẩu Wi-Fi.
-- Nên sao lưu cấu hình trước khi nạp firmware mới.
+- Do not power relays, pumps, or high-power loads directly from GPIO pins.
+- Separate load and logic supplies where appropriate.
+- Verify polarity and current rating before wiring.
+- Test relays in manual mode before enabling automation.
+- Do not share Auth Tokens or Wi-Fi passwords.
+- Back up configuration before flashing a new firmware.
 
-## Cấu trúc
+## Repository structure
 
 ```text
 DATN/
-├── DATN.ino       # Firmware ESP32-C3
-├── README.md      # Hướng dẫn tiếng Việt
-└── README.en.md   # English documentation
+├── DATN.ino       # ESP32-C3 firmware
+├── README.md      # English documentation
+└── README.vi.md   # Vietnamese documentation
 ```
